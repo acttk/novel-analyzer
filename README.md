@@ -35,9 +35,9 @@
 
 ## 使用方式
 
-### 方式一：直接使用Prompt（推荐）
+### 方式一：直接使用（推荐）
 
-1. 打开 `PROMPT.md` 文件
+1. 打开 `SKILL.md` 文件
 2. 复制全部内容
 3. 粘贴到任何AI模型（ChatGPT、Claude、Gemini、文心一言、通义千问等）
 4. 然后告诉AI你想分析的小说
@@ -208,7 +208,7 @@ A：支持 TXT、Markdown、DOCX 格式。
 ```
 novel-analyzer/
 ├── README.md                         # 本文件
-├── PROMPT.md                         # 通用Prompt（任何AI都能用）
+├── SKILL.md                          # 主文件（任何AI都能用）
 ├── scripts/
 │   ├── parse_novel.py                # 章节解析脚本
 │   └── generate_templates.py         # 模板生成脚本
@@ -223,7 +223,7 @@ novel-analyzer/
 
 | 文件 | 用途 | 适用对象 |
 |------|------|----------|
-| `PROMPT.md` | 通用Prompt，可直接复制到任何AI使用 | 所有用户 |
+| `SKILL.md` | 主文件，可直接复制到任何AI使用 | 所有用户 |
 | `scripts/` | Python脚本，用于解析和模板生成 | 开发者 |
 | `references/` | 参考文档，包含分析维度和模板 | 所有用户 |
 
