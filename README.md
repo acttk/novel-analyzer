@@ -39,22 +39,12 @@
 
 1. 打开 `PROMPT.md` 文件
 2. 复制全部内容
-3. 粘贴到任何AI模型（ChatGPT、Claude、Gemini等）
+3. 粘贴到任何AI模型（ChatGPT、Claude、Gemini、文心一言、通义千问等）
 4. 然后告诉AI你想分析的小说
 
 **适用于**：任何AI模型，无需安装
 
-### 方式二：WorkBuddy Skill
-
-如果你使用 WorkBuddy，可以直接安装：
-
-```
-安装这个skill：https://github.com/acttk/novel-analyzer
-```
-
-**适用于**：WorkBuddy 用户
-
-### 方式三：手动使用脚本
+### 方式二：手动使用脚本
 
 ```bash
 # 1. 克隆仓库
@@ -219,7 +209,6 @@ A：支持 TXT、Markdown、DOCX 格式。
 novel-analyzer/
 ├── README.md                         # 本文件
 ├── PROMPT.md                         # 通用Prompt（任何AI都能用）
-├── SKILL.md                          # WorkBuddy Skill（WorkBuddy专用）
 ├── scripts/
 │   ├── parse_novel.py                # 章节解析脚本
 │   └── generate_templates.py         # 模板生成脚本
@@ -235,7 +224,6 @@ novel-analyzer/
 | 文件 | 用途 | 适用对象 |
 |------|------|----------|
 | `PROMPT.md` | 通用Prompt，可直接复制到任何AI使用 | 所有用户 |
-| `SKILL.md` | WorkBuddy专用格式 | WorkBuddy用户 |
 | `scripts/` | Python脚本，用于解析和模板生成 | 开发者 |
 | `references/` | 参考文档，包含分析维度和模板 | 所有用户 |
 
