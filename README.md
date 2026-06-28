@@ -35,16 +35,53 @@
 
 ## 使用方式
 
-### 方式一：直接使用（推荐）
+### 在 Cursor 中使用
 
-1. 打开 `SKILL.md` 文件
-2. 复制全部内容
-3. 粘贴到任何AI模型（ChatGPT、Claude、Gemini、文心一言、通义千问等）
-4. 然后告诉AI你想分析的小说
+1. 克隆仓库到你的项目目录：
+```bash
+git clone https://github.com/acttk/novel-analyzer.git
+```
 
-**适用于**：任何AI模型，无需安装
+2. 在 Cursor 中打开项目，AI 会自动读取 `SKILL.md` 作为上下文
 
-### 方式二：手动使用脚本
+3. 直接告诉 AI：
+```
+帮我分析这本小说：/path/to/novel.txt
+```
+
+### 在 Claude Projects 中使用
+
+1. 创建一个新的 Project
+2. 上传 `SKILL.md` 和 `references/` 目录下的文件作为 Project Knowledge
+3. 直接告诉 Claude 你想分析的小说
+
+### 在 ChatGPT 中使用
+
+1. 创建一个 Custom GPT
+2. 在 Instructions 中粘贴 `SKILL.md` 的内容
+3. 上传 `references/` 目录下的文件作为 Knowledge
+4. 直接告诉 GPT 你想分析的小说
+
+### 通过 API 使用
+
+将 `SKILL.md` 的内容作为 `system_prompt` 传入：
+
+```python
+import openai
+
+with open("SKILL.md", "r") as f:
+    system_prompt = f.read()
+
+response = openai.chat.completions.create(
+    model="gpt-4",
+    messages=[
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": "帮我分析这本小说：/path/to/novel.txt"}
+    ]
+)
+```
+
+### 手动使用脚本
 
 ```bash
 # 1. 克隆仓库
@@ -57,8 +94,6 @@ python scripts/parse_novel.py /path/to/novel.txt -o chapters.json
 # 3. 生成模板
 python scripts/generate_templates.py "小说名" --output-dir ./output
 ```
-
-**适用于**：开发者、批量处理
 
 ---
 
